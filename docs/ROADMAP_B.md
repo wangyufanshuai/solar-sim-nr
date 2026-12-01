@@ -64,7 +64,11 @@ separate registration.
 the native kernel of B3 step 2. Convergence in space (Nx 16–256, FD2/FD4) and time, the
 independent exact slice and memory pass. The long run fails: both Nx = 32 and 64 overflow near
 t ≈ 185, with the same late growth rate (≈ 0.2 per crossing) at both resolutions. Details and a
-draft diagnostic: [S3_RESULTS_20261201.md](S3_RESULTS_20261201.md).
+draft diagnostic: [S3_RESULTS_20261201.md](S3_RESULTS_20261201.md). The registered diagnostic
+(2026-12-01) finds a sawtooth mode at the grid Nyquist wavenumber, seeded by rounding and growing at
+0.21 per crossing at Nx = 32, 64 and 128, barely changed by kappa1: a numerical instability of the
+undissipated centred scheme. Kreiss–Oliger dissipation would be a new registration
+([S3_DIAGNOSTIC_RESULTS_20261201.md](S3_DIAGNOSTIC_RESULTS_20261201.md)).
 
 Rules: one physical result per milestone, each with its error against a reference; gates are
 committed before the run; failures are kept; post-hoc gate changes are disclosed; no new

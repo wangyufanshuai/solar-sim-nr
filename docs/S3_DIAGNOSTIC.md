@@ -1,7 +1,9 @@
 # S3 diagnostic — the mode that ends the long runs (registration, 2026-12-01)
 
-Status: **REGISTERED** — committed and pushed before the first run; results go in a separate
-report. Code: `experiments/s3_gauge_wave/diagnose.py` (reading rules in `RULES`).
+Status: **RUN 01 DONE** (2026-12-01): a grid-scale (k = Nx/2) mode seeded by rounding, with a
+resolution-independent rate of about 0.21 per crossing, and insensitive to kappa1. Report:
+[S3_DIAGNOSTIC_RESULTS_20261201.md](S3_DIAGNOSTIC_RESULTS_20261201.md). Registered (committed and
+pushed) before the first run. Code: `experiments/s3_gauge_wave/diagnose.py` (reading rules in `RULES`).
 
 This is a diagnostic, not a gate. It adds nothing to S3 and does not change the S3 verdict, which
 stays NOT PASSED ([S3_RESULTS_20261201.md](S3_RESULTS_20261201.md)). The owner chose on 2026-12-01

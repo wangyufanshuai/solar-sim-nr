@@ -12,6 +12,7 @@ zero shift, Nx x 5 x 5 periodic, native RHS and RK4), with four variations:
 
     NR_THREADS=2 python -B -m experiments.s3_gauge_wave.diagnose run --out outputs/s3d-20261201-01
     python -B -m experiments.s3_gauge_wave.diagnose summarize --out outputs/s3d-20261201-01
+    python -B -m experiments.s3_gauge_wave.diagnose plot --out outputs/s3d-20261201-01 --png docs/s3-diagnostic-20261201.png
 """
 
 from __future__ import annotations
@@ -171,15 +172,52 @@ def summarize(out):
     print(json.dumps(dict(d1=d1, d2=d2, d3=d3, d4=d4, ratio=ratio, shift=shift, predicted=predicted)))
 
 
+def plot(out, png):
+    """error curves of every case and the x spectrum of the h_xx error at the e/A >= 2 snapshot (added after the run)"""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    colours = {"nx32": "#e07b00", "nx64": "#2a6fdb", "nx128": "#1a9e77", "seed1e-12": "#7a5195", "seed1e-8": "#c0392b",
+               "k0.1": "#888888", "k1": "#333333"}
+    curves = lambda n: [(s[0], s[1]) for s in json.loads((out / f"{n}.json").read_text())["samples"] if math.isfinite(s[1])]
+    fig, ax = plt.subplots(1, 3, figsize=(13, 4))
+    for i, names in enumerate((("nx32", "nx64", "nx128"), ("nx32", "seed1e-12", "seed1e-8", "k0.1", "k1"))):
+        for n in names:
+            c = curves(n)
+            ax[i].semilogy([x[0] for x in c], [x[1] for x in c], color=colours[n], lw=1.5, label=n)
+        ax[i].axhline(RULES["onset"], color="#cccccc", lw=0.8)
+        ax[i].set(xlabel="crossings t", ylabel="max error / A", ylim=(1e-5, 1e2))
+        ax[i].legend(fontsize=8)
+    ax[0].set_title("D1 resolution (kappa1 = 0, no seed)")
+    ax[1].set_title("D3 damping and D4 seeds, Nx = 32")
+    for nx in (32, 64, 128):
+        sh = shape(out, f"nx{nx}", nx)
+        g = run_b1.grid(nx, LONG["order"])
+        num = field_components(base_fields(np.load(out / f"nx{nx}-q-t{sh['t']}.npy")))["h_00"]
+        ref = field_components(nr3d_exact(g, LONG["amplitude"], float(sh["t"])))["h_00"]
+        power = np.abs(np.fft.rfft(((num - ref) / LONG["amplitude"]).mean(axis=(1, 2)))) ** 2
+        k = np.arange(power.size)
+        ax[2].semilogy(k / nx, power / power.sum(), "-o", ms=2.5, color=colours[f"nx{nx}"], lw=1, label=f"Nx = {nx}, t = {sh['t']}")
+    ax[2].set(xlabel="k / Nx (0.5 = grid Nyquist)", ylabel="share of power", title="D2 spectrum of the h_xx error at e/A >= 2")
+    ax[2].legend(fontsize=8)
+    for x in ax:
+        x.grid(True, which="major", color="#dddddd", lw=0.6)
+    fig.tight_layout()
+    fig.savefig(png, dpi=130)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=("run", "summarize"))
+    ap.add_argument("command", choices=("run", "summarize", "plot"))
+    ap.add_argument("--png", type=Path)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--cases", nargs="+", default=list(CASES))
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     if a.command == "summarize":
         return summarize(a.out)
+    if a.command == "plot":
+        return plot(a.out, a.png)
     for name in a.cases:
         run_case(a.out, name)
 
