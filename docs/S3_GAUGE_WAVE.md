@@ -1,7 +1,8 @@
 # S3 — the nonlinear gauge wave as one complete case (registration, 2026-12-01)
 
-Status: **REGISTERED** — committed and pushed before the first run; results go in a separate
-report. Code: `experiments/s3_gauge_wave/run_s3.py` (gates in `ACCEPTANCE`) and
+Status: **RUN 01 DONE, NOT PASSED** (2026-12-01): S3-a, b, d, e pass; S3-c fails, both long runs
+overflow near t ≈ 185. Report: [S3_RESULTS_20261201.md](S3_RESULTS_20261201.md). Registered
+(committed and pushed) before the first run. Code: `experiments/s3_gauge_wave/run_s3.py` (gates in `ACCEPTANCE`) and
 `experiments/s3_gauge_wave/independent.py`.
 
 Roadmap: Orbit Atlas `docs/ROADMAP.md` S3, restarted by the owner on 2026-11-30: take one of

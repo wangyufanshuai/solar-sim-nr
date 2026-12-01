@@ -60,6 +60,12 @@ RHS) to ≤ 1e-11 of each slot's RHS scale, and one Nx = 17 B2 RHS is ≥ 20× f
 20-worker pooled Python RHS (0.64 s measured on 2026-11-08). Rerunning B2 itself is a later,
 separate registration.
 
+**S3 (Orbit Atlas roadmap) — gauge wave as one complete case: not passed (2026-12-01).** Run on
+the native kernel of B3 step 2. Convergence in space (Nx 16–256, FD2/FD4) and time, the
+independent exact slice and memory pass. The long run fails: both Nx = 32 and 64 overflow near
+t ≈ 185, with the same late growth rate (≈ 0.2 per crossing) at both resolutions. Details and a
+draft diagnostic: [S3_RESULTS_20261201.md](S3_RESULTS_20261201.md).
+
 Rules: one physical result per milestone, each with its error against a reference; gates are
 committed before the run; failures are kept; post-hoc gate changes are disclosed; no new
 audit/receipt machinery beyond what a result needs.
