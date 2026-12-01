@@ -68,7 +68,9 @@ draft diagnostic: [S3_RESULTS_20261201.md](S3_RESULTS_20261201.md). The register
 (2026-12-01) finds a sawtooth mode at the grid Nyquist wavenumber, seeded by rounding and growing at
 0.21 per crossing at Nx = 32, 64 and 128, barely changed by kappa1: a numerical instability of the
 undissipated centred scheme. Kreiss–Oliger dissipation would be a new registration
-([S3_DIAGNOSTIC_RESULTS_20261201.md](S3_DIAGNOSTIC_RESULTS_20261201.md)).
+([S3_DIAGNOSTIC_RESULTS_20261201.md](S3_DIAGNOSTIC_RESULTS_20261201.md)). That registration, S3K
+([S3_DISSIPATION.md](S3_DISSIPATION.md)), was interrupted with no verdict, and S3 is paused by the
+owner (2026-12-01).
 
 Rules: one physical result per milestone, each with its error against a reference; gates are
 committed before the run; failures are kept; post-hoc gate changes are disclosed; no new

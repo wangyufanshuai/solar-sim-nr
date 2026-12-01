@@ -1,7 +1,14 @@
 # S3K — the gauge wave with Kreiss–Oliger dissipation (registration, 2026-12-01)
 
-Status: **REGISTERED** — committed and pushed before the first run; results go in a separate
-report. Code: `kernel/dissipation.py` and `experiments/s3_gauge_wave/run_dissipative.py`.
+Status: **PAUSED, NO VERDICT** (2026-12-01). Registered (committed and pushed) before the first run.
+Run 01 (`outputs/s3k-20261201-01`) stopped at about 30 min, when the session hosting it ended,
+during the S3K-a FD2 A = 0.01 Nx = 256 case. Finished parts:
+- S3K-f and S3K-e data, not summarised;
+- S3K-a FD2 A = 0.01 at Nx = 16–128, errors 0.6972 / 0.1785 / 0.04476 / 0.011197, against S3's
+  0.6996 / 0.1786 / 0.04477 / 0.011197.
+
+The owner paused S3 to return to the website and asked to keep runs short. Because of that, a resumed
+S3K will most likely be a new, shorter registration rather than this one. Code: `kernel/dissipation.py` and `experiments/s3_gauge_wave/run_dissipative.py`.
 
 ## Why
 
